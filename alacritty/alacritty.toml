@@ -1,0 +1,112 @@
+general.live_config_reload = true
+
+general.import = [
+  # uncomment the flavour you want below:
+  #  "~/.config/alacritty/catppuccin-latte.toml"
+  # "~/.config/alacritty/catppuccin-frappe.toml"
+  #  "~/.config/alacritty/catppuccin-macchiato.toml"
+   "~/.config/alacritty/catppuccin-mocha.toml"
+]
+
+[env]
+shell = "/usr/bin/fish"
+TERM = "xterm-256color"
+
+[colors]
+draw_bold_text_with_bright_colors = true
+
+# Kanagawa Wave Theme Colors
+[colors.primary]
+background = "#1F1F28" # winterBlue
+foreground = "#DCD7BA" # fujiWhite
+
+[colors.cursor]
+cursor = "#7FB4CA" # waveAqua2
+text = "#1F1F28"   # winterBlue (contrast for cursor)
+
+[colors.selection]
+background = "#223249" # waveBlue2
+text = "#DCD7BA"       # fujiWhite
+
+[colors.normal]
+black = "#1F1F28"   # winterBlue
+red = "#E46876"     # waveRed
+green = "#98BB6C"   # waveGreen
+yellow = "#DCD478"  # waveYellow
+blue = "#7FB4CA"    # waveAqua2
+magenta = "#957FB8" # wavePurple
+cyan = "#6A9589"    # waveAqua1
+white = "#DCD7BA"   # fujiWhite
+
+[colors.bright]
+black = "#2D4F67"   # waveBlue1 (brighter black)
+red = "#E46876"     # waveRed
+green = "#98BB6C"   # waveGreen
+yellow = "#DCD478"  # waveYellow
+blue = "#7FB4CA"    # waveAqua2
+magenta = "#957FB8" # wavePurple
+cyan = "#6A9589"    # waveAqua1
+white = "#C8C093"   # oldWhite (brighter white)
+
+[[colors.indexed_colors]]
+index = 16
+color = "#FFA066" # waveOrange
+
+[[colors.indexed_colors]]
+index = 17
+color = "#2D4F67" # waveBlue1 (using as an additional distinct color)
+
+[cursor]
+style = "Block"
+unfocused_hollow = true
+
+[font]
+size = 11.0
+
+[font.bold]
+family = "JetBrains Mono Nerd Font"
+style = "Extra Bold"
+
+[font.bold_italic]
+family = "JetBrains Mono Nerd Font"
+style = "Extra Bold Italic"
+
+[font.glyph_offset]
+x = 0
+y = 0
+
+[font.italic]
+family = "JetBrains Mono Nerd Font"
+style = "Medium Italic"
+
+[font.normal]
+family = "JetBrains Mono Nerd Font"
+style = "Medium"
+
+[font.offset]
+x = 1
+y = 1
+
+[selection]
+save_to_clipboard = true
+semantic_escape_chars = ",│`|:\"' ()[]{}<>"
+
+[window]
+decorations = "None"
+dynamic_padding = false
+opacity = 0.95
+
+[window.dimensions]
+columns = 135
+lines = 34
+
+[window.padding]
+x = 10
+y = 10
+
+#[terminal.shell]
+#program = "/usr/bin/tmux"
+#args = [
+#  "new-session",
+#  "-A"
+#]
