@@ -1,42 +1,43 @@
-vim.cmd [[
-  " Expand
-  imap <silent><expr> <Tab> luasnip#expandable() ? '<Plug>luasnip-expand-snippet' : '<Tab>'
-
-  " Jump forward
-  imap <silent><expr> jk luasnip#jumpable(1) ? '<Plug>luasnip-jump-next' : 'jk'
-  smap <silent><expr> jk luasnip#jumpable(1) ? '<Plug>luasnip-jump-next' : 'jk'
-
-  " Jump backward
-  imap <silent><expr> <C-b> luasnip#jumpable(-1) ? '<Plug>luasnip-jump-prev' : '<C-j>'
-  smap <silent><expr> <C-b> luasnip#jumpable(-1) ? '<Plug>luasnip-jump-prev' : '<C-j>'
-
-  " Cycle forward through choice nodes with Control-F
-  imap <silent><expr> <C-f> luasnip#choice_active() ? '<Plug>luasnip-next-choice' : '<C-f>'
-  smap <silent><expr> <C-f> luasnip#choice_active() ? '<Plug>luasnip-next-choice' : '<C-f>'
-]]
-
--- --------------------------------------------- "
-local ls = require 'luasnip'
-local s = ls.snippet
-local sn = ls.snippet_node
-local isn = ls.indent_snippet_node
-local t = ls.text_node
-local i = ls.insert_node
-local f = ls.function_node
-local c = ls.choice_node
-local d = ls.dynamic_node
-local r = ls.restore_node
-local events = require 'luasnip.util.events'
-local ai = require 'luasnip.nodes.absolute_indexer'
-local fmt = require('luasnip.extras.fmt').fmt
-local m = require('luasnip.extras').m
-local lambda = require('luasnip.extras').l
-local postfix = require('luasnip.extras.postfix').postfix
------------------------------------------------
 return {
-  'L3MON4D3/LuaSnip',
-  tag = 'v2.*',
-  run = 'make install_jsregexp',
+  {
+    "L3MON4D3/LuaSnip",
+    build = (function()
+      if vim.fn.has 'win32' == 1 or vim.fn.executable 'make' == 0 then
+        return
+      end
+      return 'make install_jsregexp'
+    end)(),
+    dependencies = {
+      "rafamadriz/friendly-snippets", -- Repositorio de snippets
+    },
+    config = function()
+      local luasnip = require("luasnip")
 
-  config = function() end,
+      -- Configuración general
+      luasnip.config.set_config({
+        history = true,
+        updateevents = "TextChanged,TextChangedI",
+        enable_autosnippets = true,
+      })
+
+      -- Carga de snippets VSCode-style (friendly-snippets)
+      require("luasnip.loaders.from_vscode").lazy_load()
+
+      -- Carga personalizada (si tienes tus snippets en ~/.config/nvim/LuaSnip)
+      require("luasnip.loaders.from_lua").lazy_load({ paths = "~/.config/nvim/LuaSnip" })
+
+      -- Mapeos básicos para navegación por nodos de snippets
+      vim.keymap.set({ "i", "s" }, "<C-l>", function()
+        if luasnip.expand_or_jumpable() then
+          luasnip.expand_or_jump()
+        end
+      end, { silent = true })
+
+      vim.keymap.set({ "i", "s" }, "<C-h>", function()
+        if luasnip.locally_jumpable(-1) then
+          luasnip.jump(-1)
+        end
+      end, { silent = true })
+    end,
+  },
 }
